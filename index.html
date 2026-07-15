@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Little Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="side-panel">
+        <div class="brand"><span class="brand-heart">♥</span><span>our little space</span></div>
+        <section class="couple-card">
+          <div class="avatars"><div class="avatar you">Y</div><div class="avatar her">G</div></div>
+          <h1>You <span>+</span> Her</h1>
+          <p>A quiet corner just for you two.</p>
+        </section>
+        <nav>
+          <button class="nav-item active"><span>⌁</span> Our chat</button>
+          <button class="nav-item" id="noteButton"><span>♡</span> Little note</button>
+        </nav>
+        <div class="room-card">
+          <span class="eyebrow">PRIVATE ROOM</span>
+          <strong id="roomName">our-forever-room</strong>
+          <button id="copyRoom">Copy room code</button>
+        </div>
+        <p class="side-foot">Made with a lot of <span>♥</span></p>
+      </aside>
+
+      <section class="chat-area">
+        <header class="chat-header">
+          <div><p class="eyebrow">PRIVATE CONVERSATION</p><h2>Us, always.</h2></div>
+          <div class="online"><i></i> Just us online</div>
+        </header>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="typing" id="typing"></div>
+        <form class="composer" id="composer">
+          <button type="button" class="round-button" id="emojiButton" aria-label="Add emoji">☺</button>
+          <input id="messageInput" autocomplete="off" maxlength="700" placeholder="Write something sweet..." />
+          <button class="send-button" aria-label="Send message" type="submit">Send <span>→</span></button>
+        </form>
+      </section>
+    </main>
+
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-card">
+        <div class="auth-heart">♥</div>
+        <p class="eyebrow">PRIVATE LITTLE SPACE</p>
+        <h2>Welcome to us.</h2>
+        <p class="auth-copy">Sign in so your messages stay with your account.</p>
+        <form id="authForm">
+          <input id="emailInput" type="email" required autocomplete="email" placeholder="Email address" />
+          <input id="passwordInput" type="password" required minlength="6" autocomplete="current-password" placeholder="Password (minimum 6 characters)" />
+          <button class="auth-button" type="submit">Sign in</button>
+        </form>
+        <button class="auth-link" id="signUpButton" type="button">New here? Create account</button>
+        <p class="auth-status" id="authStatus"></p>
+      </div>
+    </section>
+
+    <dialog id="noteDialog">
+      <button class="close" id="closeNote">×</button>
+      <p class="eyebrow">A NOTE FOR YOU</p>
+      <h3>Make it yours</h3>
+      <textarea id="noteText" placeholder="Write a tiny note for your favourite person..."></textarea>
+      <button class="save-note" id="saveNote">Save note ♥</button>
+    </dialog>
+    <template id="messageTemplate">
+      <article class="message"><div class="message-avatar"></div><div><div class="bubble"></div><time></time></div></article>
+    </template>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
